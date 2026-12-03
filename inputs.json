@@ -1,0 +1,112 @@
+{
+  "lots": [
+    {
+      "id": "M1",
+      "mass": 24,
+      "children": [
+        {
+          "id": "M1a",
+          "mass": 16
+        },
+        {
+          "id": "M1b",
+          "mass": 8
+        }
+      ]
+    }
+  ],
+  "cabins": [
+    {
+      "id": "w1",
+      "cell": "X",
+      "boot": "a",
+      "kind": "door",
+      "at": 6
+    },
+    {
+      "id": "w2",
+      "cell": "X",
+      "boot": "a",
+      "kind": "scale",
+      "delta": -8,
+      "at": 7
+    },
+    {
+      "id": "w3",
+      "cell": "Y",
+      "boot": "b",
+      "kind": "scan",
+      "sample": "M1b",
+      "at": 8
+    },
+    {
+      "id": "w4",
+      "cell": "X",
+      "boot": "a",
+      "kind": "scale",
+      "delta": 8,
+      "at": 11
+    }
+  ],
+  "transfers": [
+    {
+      "id": "s1",
+      "kind": "scheduled",
+      "sample": "M1b",
+      "lab": "L1",
+      "at": 7,
+      "maxExposure": 7
+    },
+    {
+      "id": "s2",
+      "kind": "taken",
+      "sample": "M1b",
+      "lab": "L1",
+      "at": 9
+    },
+    {
+      "id": "s3",
+      "kind": "consumed",
+      "sample": "M1b",
+      "lab": "L1",
+      "at": 15
+    }
+  ],
+  "requests": [
+    {
+      "id": "x2",
+      "parent": "M1",
+      "lab": "L2",
+      "mass": 16,
+      "maxExposure": 3
+    }
+  ],
+  "matches": [
+    {
+      "id": "v1",
+      "cell": "X",
+      "kind": "present",
+      "sample": "M1a",
+      "at": 8
+    },
+    {
+      "id": "v2",
+      "cell": "X",
+      "kind": "weigh-only",
+      "at": 7,
+      "possible": [
+        "M1b"
+      ]
+    },
+    {
+      "id": "v3",
+      "cell": "Y",
+      "kind": "exposure-noted",
+      "sample": "M1b",
+      "bounds": [
+        7,
+        8
+      ]
+    }
+  ]
+}
