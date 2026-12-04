@@ -1,0 +1,158 @@
+{
+  "clock": "synthetic seconds",
+  "objects": [
+    {
+      "id": "a",
+      "from": "lot1",
+      "acceptedBy": "L1",
+      "maxExposure": 14
+    },
+    {
+      "id": "b",
+      "from": "lot1",
+      "acceptedBy": "L2",
+      "maxExposure": 26
+    }
+  ],
+  "instruments": [
+    {
+      "id": "I1",
+      "eligible": [
+        "a",
+        "b"
+      ],
+      "window": [
+        21,
+        32
+      ],
+      "runs": 1
+    },
+    {
+      "id": "I2",
+      "eligible": [
+        "a"
+      ],
+      "window": [
+        28,
+        36
+      ],
+      "runs": 1,
+      "shorterRead": true
+    }
+  ],
+  "before": [
+    {
+      "at": 12,
+      "kind": "physically-left-cabin",
+      "cup": "a"
+    },
+    {
+      "at": 17,
+      "kind": "physically-back",
+      "cup": "a"
+    },
+    {
+      "at": 19,
+      "kind": "physically-left-cabin",
+      "cup": "a"
+    },
+    {
+      "at": 19,
+      "kind": "physically-left-cabin",
+      "cup": "b"
+    },
+    {
+      "at": 20,
+      "kind": "slot-changed",
+      "instrument": "I1",
+      "newStart": 21
+    },
+    {
+      "at": 20,
+      "kind": "request",
+      "lab": "L2",
+      "cup": "b"
+    }
+  ],
+  "branches": [
+    [
+      {
+        "at": 21,
+        "kind": "window-confirmed",
+        "instrument": "I1",
+        "cup": "a"
+      },
+      {
+        "at": 23,
+        "kind": "taken",
+        "instrument": "I1",
+        "cup": "a"
+      },
+      {
+        "at": 24,
+        "kind": "consumed",
+        "instrument": "I1",
+        "cup": "a"
+      },
+      {
+        "at": 25,
+        "kind": "shorter-proof-declined",
+        "lab": "L2",
+        "cup": "b"
+      },
+      {
+        "at": 26,
+        "kind": "cabin-reaccepted",
+        "cup": "b"
+      }
+    ],
+    [
+      {
+        "at": 21,
+        "kind": "window-confirmed",
+        "instrument": "I1",
+        "cup": "b"
+      },
+      {
+        "at": 22,
+        "kind": "physically-back",
+        "cup": "a"
+      },
+      {
+        "at": 24,
+        "kind": "taken",
+        "instrument": "I1",
+        "cup": "b"
+      },
+      {
+        "at": 25,
+        "kind": "consumed",
+        "instrument": "I1",
+        "cup": "b"
+      },
+      {
+        "at": 27,
+        "kind": "shorter-proof-accepted",
+        "lab": "L1",
+        "cup": "a"
+      },
+      {
+        "at": 28,
+        "kind": "physically-left-cabin",
+        "cup": "a"
+      },
+      {
+        "at": 31,
+        "kind": "taken",
+        "instrument": "I2",
+        "cup": "a"
+      },
+      {
+        "at": 32,
+        "kind": "consumed",
+        "instrument": "I2",
+        "cup": "a"
+      }
+    ]
+  ]
+}
